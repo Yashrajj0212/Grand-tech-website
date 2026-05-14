@@ -376,7 +376,8 @@ export default function Home() {
                 </p>
 
                 <p className="text-slate-400">
-                  +91 89368 82288
+                  +91 89368 82288 /
+                  +91 93041 12345
                 </p>
               </div>
             </div>
