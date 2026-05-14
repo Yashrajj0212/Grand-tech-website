@@ -302,22 +302,38 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Reviews */}
-      <section id="reviews" className="mx-auto max-w-5xl px-6 py-24">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={currentReview}
-            className="rounded-3xl border border-white/10 bg-white/5 p-10 text-center"
-          >
-            <p className="text-slate-300">
-              “{reviews[currentReview].review}”
-            </p>
-            <h4 className="mt-6 text-cyan-400 font-semibold">
-              {reviews[currentReview].name}
-            </h4>
-          </motion.div>
-        </AnimatePresence>
-      </section>
+     {/* Reviews */}
+<section
+  id="reviews"
+  className="mx-auto max-w-5xl px-6 py-24"
+>
+  <div className="mb-14 text-center">
+    <h3 className="text-4xl font-bold">
+      Customer Reviews
+    </h3>
+  </div>
+
+  <AnimatePresence mode="wait">
+    <motion.div
+      key={currentReview}
+      initial={{ opacity: 0, x: 60 }}
+      animate={{ opacity: 1, x: 0 }}
+      exit={{ opacity: 0, x: -60 }}
+      transition={{ duration: 0.5 }}
+      className="rounded-3xl border border-white/10 bg-white/5 p-10 text-center"
+    >
+      <Star className="mx-auto mb-5 h-8 w-8 text-yellow-400" />
+
+      <p className="text-lg leading-8 text-slate-300">
+        “{reviews[currentReview].review}”
+      </p>
+
+      <h4 className="mt-6 text-xl font-semibold text-cyan-400">
+        {reviews[currentReview].name}
+      </h4>
+    </motion.div>
+  </AnimatePresence>
+</section>
 
       {/* Contact (FIXED EMAIL INSIDE GRID) */}
       <section id="contact" className="mx-auto max-w-7xl px-6 py-20">
