@@ -16,6 +16,7 @@ import {
   Clock,
   Star,
   X,
+  Mail,
 } from "lucide-react";
 
 import { motion, AnimatePresence } from "framer-motion";
@@ -135,15 +136,12 @@ export default function Home() {
             <a href="#services" className="hover:text-cyan-400">
               Services
             </a>
-
             <a href="#about" className="hover:text-cyan-400">
               About
             </a>
-
             <a href="#reviews" className="hover:text-cyan-400">
               Reviews
             </a>
-
             <a href="#contact" className="hover:text-cyan-400">
               Contact
             </a>
@@ -256,22 +254,15 @@ export default function Home() {
 
             return (
               <motion.div
-                whileHover={{
-                  scale: 1.05,
-                  rotate: 1,
-                }}
                 key={service.title}
-                className="group cursor-pointer rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur-xl transition hover:border-cyan-400/40 hover:shadow-[0_0_40px_rgba(34,211,238,0.2)]"
+                whileHover={{ scale: 1.05, rotate: 1 }}
+                className="rounded-3xl border border-white/10 bg-white/5 p-8"
               >
-                <div className="mb-5 inline-flex rounded-2xl bg-cyan-500/10 p-4 text-cyan-400 transition group-hover:scale-110">
-                  <Icon className="h-8 w-8" />
-                </div>
-
-                <h4 className="text-2xl font-semibold">
+                <Icon className="h-8 w-8 text-cyan-400" />
+                <h4 className="mt-4 text-2xl font-semibold">
                   {service.title}
                 </h4>
-
-                <p className="mt-3 leading-7 text-slate-400">
+                <p className="mt-3 text-slate-400">
                   {service.description}
                 </p>
               </motion.div>
@@ -281,22 +272,13 @@ export default function Home() {
       </section>
 
       {/* About */}
-      <section
-        id="about"
-        className="bg-slate-900/50 px-6 py-24"
-      >
+      <section id="about" className="bg-slate-900/50 px-6 py-24">
         <div className="mx-auto grid max-w-7xl gap-14 md:grid-cols-2">
 
           <div>
-            <h3 className="text-4xl font-bold">
-              Why Choose Us?
-            </h3>
-
-            <p className="mt-8 leading-8 text-slate-300">
-              Grand Tech Marketing & Services provides
-              trusted multi-brand repair services with
-              experienced technicians, transparent pricing,
-              and quick doorstep support.
+            <h3 className="text-4xl font-bold">Why Choose Us?</h3>
+            <p className="mt-8 text-slate-300">
+              Grand Tech Marketing & Services provides trusted repair services with experienced technicians and quick doorstep support.
             </p>
           </div>
 
@@ -308,192 +290,146 @@ export default function Home() {
               "Genuine spare parts",
               "Quick response",
             ].map((item) => (
-              <motion.div
-                whileHover={{ x: 8 }}
+              <div
                 key={item}
                 className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-5"
               >
                 <Star className="h-5 w-5 text-cyan-400" />
-
                 <span>{item}</span>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Auto Sliding Reviews */}
-      <section
-        id="reviews"
-        className="mx-auto max-w-5xl px-6 py-24"
-      >
-        <div className="mb-14 text-center">
-          <h3 className="text-4xl font-bold">
-            Customer Reviews
-          </h3>
-        </div>
-
+      {/* Reviews */}
+      <section id="reviews" className="mx-auto max-w-5xl px-6 py-24">
         <AnimatePresence mode="wait">
           <motion.div
             key={currentReview}
-            initial={{ opacity: 0, x: 60 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -60 }}
-            transition={{ duration: 0.5 }}
             className="rounded-3xl border border-white/10 bg-white/5 p-10 text-center"
           >
-            <Star className="mx-auto mb-5 h-8 w-8 text-yellow-400" />
-
-            <p className="text-lg leading-8 text-slate-300">
+            <p className="text-slate-300">
               “{reviews[currentReview].review}”
             </p>
-
-            <h4 className="mt-6 text-xl font-semibold text-cyan-400">
+            <h4 className="mt-6 text-cyan-400 font-semibold">
               {reviews[currentReview].name}
             </h4>
           </motion.div>
         </AnimatePresence>
       </section>
 
-      {/* Contact */}
-      <section
-        id="contact"
-        className="mx-auto max-w-7xl px-6 py-20"
-      >
+      {/* Contact (FIXED EMAIL INSIDE GRID) */}
+      <section id="contact" className="mx-auto max-w-7xl px-6 py-20">
         <div className="rounded-3xl border border-white/10 bg-white/5 p-8 md:p-14">
-          <h3 className="text-4xl font-bold">
-            Contact Us
-          </h3>
+          <h3 className="text-4xl font-bold">Contact Us</h3>
 
-          <div className="mt-10 grid gap-8 md:grid-cols-3">
+          <div className="mt-10 grid gap-8 md:grid-cols-4">
 
             <div className="flex gap-4">
-              <Phone className="mt-1 h-5 w-5 text-cyan-400" />
-
+              <Phone className="text-cyan-400 mt-1" />
               <div>
-                <p className="font-semibold">
-                  Phone
-                </p>
-
+                <p className="font-semibold">Phone</p>
                 <p className="text-slate-400">
-                  +91 89368 82288 /
-                  +91 93041 12345
+                  +91 89368 82288 / +91 94725 39637
                 </p>
               </div>
             </div>
 
             <div className="flex gap-4">
-              <MapPin className="mt-1 h-5 w-5 text-cyan-400" />
-
+              <MapPin className="text-cyan-400 mt-1" />
               <div>
-                <p className="font-semibold">
-                  Address
-                </p>
-
+                <p className="font-semibold">Address</p>
                 <p className="text-slate-400">
-                  Raj Niketan, Chaurasia Road,
-                  Yusufpur, Hajipur, Bihar - 844101
+                  Raj Niketan,Chaurasiya Rd , Bhawani Chowk, Badi Yusufpur , Hajipur, Bihar - 844101
                 </p>
               </div>
             </div>
 
             <div className="flex gap-4">
-              <Clock className="mt-1 h-5 w-5 text-cyan-400" />
-
+              <Clock className="text-cyan-400 mt-1" />
               <div>
-                <p className="font-semibold">
-                  Working Hours
-                </p>
-
+                <p className="font-semibold">Working Hours</p>
                 <p className="text-slate-400">
                   Mon - Sun, 9AM - 6PM
                 </p>
               </div>
             </div>
+
+            {/* EMAIL FIXED HERE */}
+            <div className="flex gap-4">
+              <Mail className="text-cyan-400 mt-1" />
+              <div>
+                <p className="font-semibold">Email</p>
+
+                <p className="text-slate-400 break-all">
+                  grandtech.marketing.service.1991@gmail.com
+                </p>
+
+                <a
+                  href="mailto:grandtech.marketing.service.1991@gmail.com?subject=Service%20Request%20-%20Grand%20Tech"
+                  className="text-cyan-400 mt-2 inline-block hover:underline"
+                >
+                  Send Email
+                </a>
+              </div>
+            </div>
+
           </div>
         </div>
       </section>
 
       {/* Maps */}
-      <section className="mx-auto max-w-7xl px-6 py-20">
+<section className="mx-auto max-w-7xl px-6 py-20">
 
-        <div className="mb-10 text-center">
-          <h3 className="text-4xl font-bold">
-            Find Us
-          </h3>
-        </div>
+  <div className="mb-10 text-center">
+    <h3 className="text-4xl font-bold">
+      Find Us
+    </h3>
+  </div>
 
-        <div className="overflow-hidden rounded-3xl border border-white/10">
-          <iframe
-            src="https://maps.google.com/maps?q=Grand%20Tech%20Marketing%20and%20Services%20Hajipur&t=&z=15&ie=UTF8&iwloc=&output=embed"
-            width="100%"
-            height="450"
-            style={{ border: 0 }}
-            loading="lazy"
-          />
-        </div>
+  <div className="overflow-hidden rounded-3xl border border-white/10">
+    <iframe
+      src="https://maps.google.com/maps?q=Grand%20Tech%20Marketing%20and%20Services%20Hajipur&t=&z=15&ie=UTF8&iwloc=&output=embed"
+      width="100%"
+      height="450"
+      style={{ border: 0 }}
+      loading="lazy"
+    />
+  </div>
 
-        <div className="mt-8 text-center">
-          <a
-            href="https://maps.app.goo.gl/hX2xs2SZJu5VZF6d7?g_st=aw"
-            target="_blank"
-            className="inline-block rounded-2xl bg-cyan-400 px-7 py-4 font-semibold text-black transition hover:scale-105 hover:bg-cyan-300"
-          >
-            Open in Google Maps
-          </a>
-        </div>
-      </section>
+  <div className="mt-8 text-center">
+    <a
+      href="https://maps.app.goo.gl/hX2xs2SZJu5VZF6d7?g_st=aw"
+      target="_blank"
+      className="inline-block rounded-2xl bg-cyan-400 px-7 py-4 font-semibold text-black transition hover:scale-105 hover:bg-cyan-300"
+    >
+      Open in Google Maps
+    </a>
+  </div>
 
-      {/* Footer */}
-      <footer className="border-t border-white/10 px-6 py-8 text-center text-sm text-slate-500">
-        © {new Date().getFullYear()} Grand Tech Marketing &
-        Services. All rights reserved.
-      </footer>
+</section>
 
       {/* Popup */}
       <AnimatePresence>
         {showPopup && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[999] flex items-center justify-center bg-black/70 p-4"
-          >
-            <motion.div
-              initial={{ scale: 0.8 }}
-              animate={{ scale: 1 }}
-              exit={{ scale: 0.8 }}
-              className="w-full max-w-md rounded-3xl bg-slate-900 p-8"
-            >
-              <div className="mb-5 flex items-center justify-between">
-                <h3 className="text-2xl font-bold">
-                  Book Service
-                </h3>
-
-                <button
-                  onClick={() => setShowPopup(false)}
-                >
-                  <X />
-                </button>
-              </div>
-
-              <p className="mb-6 text-slate-400">
-                Contact us instantly on WhatsApp.
-              </p>
+          <div className="fixed inset-0 bg-black/70 flex items-center justify-center">
+            <div className="bg-slate-900 p-8 rounded-2xl">
+              <button onClick={() => setShowPopup(false)}>
+                <X />
+              </button>
 
               <a
-                href="https://wa.me/918936882288?text=Hello%20I%20want%20to%20book%20a%20service"
-                target="_blank"
-                className="block rounded-2xl bg-cyan-400 px-6 py-4 text-center font-semibold text-black transition hover:bg-cyan-300"
+                href="https://wa.me/918936882288"
+                className="block mt-4 bg-cyan-400 text-black p-3 rounded-xl text-center"
               >
-                Continue to WhatsApp
+                Continue on WhatsApp
               </a>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         )}
       </AnimatePresence>
 
-      {/* WhatsApp */}
       <WhatsAppButton />
     </main>
   );
